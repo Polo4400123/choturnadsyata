@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 3 - Бранець Юрій ПП-26</title>
+</head>
+<body>
+    <h1>Завдання 3 - Бранець Юрій ПП-26</h1>
+    <h2>Варіант 4: Знайти кількість чисел, менших за задане X, і добуток усіх від'ємних чисел, що знаходяться на непарних місцях</h2>
+    
+    <div id="output"></div>
+
+    <script>
+        // Генерація масиву з 15 випадкових чисел
+        let arr = [];
+        for (let i = 0; i < 15; i++) {
+            arr.push(Math.floor(Math.random() * 100) - 25); // числа від -25 до 74
+        }
+        
+        // Задане значення X
+        const X = 15;
+        
+        // 1. Кількість чисел, менших за X
+        const countLessThanX = arr.filter(num => num < X).length;
+        
+        // 2. Добуток від'ємних чисел на непарних місцях (індекси 1, 3, 5, ...)
+        let productNegativeOdd = 1;
+        let hasNegativeOdd = false;
+        
+        for (let i = 1; i < arr.length; i += 2) {
+            if (arr[i] < 0) {
+                productNegativeOdd *= arr[i];
+                hasNegativeOdd = true;
+            }
+        }
+        
+        // Якщо немає від'ємних чисел на непарних місцях, добуток = 0
+        if (!hasNegativeOdd) {
+            productNegativeOdd = 0;
+        }
+        
+        // Виведення результатів
+        const output = document.getElementById('output');
+        output.innerHTML = `
+            <p>Початковий масив: ${arr.join(', ')}</p>
+            <p>Задане значення X: ${X}</p>
+            <p><strong>Кількість чисел, менших за ${X}: ${countLessThanX}</strong></p>
+            <p>Від'ємні числа на непарних місцях: ${arr.filter((num, index) => num < 0 && index % 2 === 1).join(', ') || 'немає'}</p>
+            <p><strong>Добуток від'ємних чисел на непарних місцях: ${productNegativeOdd}</strong></p>
+        `;
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 1 - Бранець Юрій ПП-26</title>
+</head>
+<body>
+    <h1>Завдання 1 - Бранець Юрій ПП-26</h1>
+    
+    <div id="output"></div>
+
+    <script>
+        // Створення масиву трикутних чисел
+        let treag = [];
+        for (let n = 1; n <= 10; n++) {
+            treag.push(n * (n + 1) / 2);
+        }
+        
+        // Створення масиву квадратів
+        let kvd = [];
+        for (let n = 1; n <= 10; n++) {
+            kvd.push(n * n);
+        }
+        
+        // Об'єднання масивів
+        let rez = [...treag, ...kvd];
+        
+        // Сортування у зворотному порядку
+        let rezSorted = [...rez].sort((a, b) => b - a);
+        
+        // Виведення результатів
+        const output = document.getElementById('output');
+        output.innerHTML = `
+            <p>Масив трикутних чисел: ${treag.join('  ')}</p>
+            <p>Масив квадратів: ${kvd.join('  ')}</p>
+            <p>Об'єднаний масив: ${rez.join('  ')}</p>
+            <p>Відсортований у зворотному порядку: ${rezSorted.join('  ')}</p>
+        `;
+    </script>
+</body>
+</html>

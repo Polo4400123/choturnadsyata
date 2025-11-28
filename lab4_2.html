@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 2 - Бранець Юрій ПП-26</title>
+</head>
+<body>
+    <h1>Завдання 2 - Бранець Юрій ПП-26</h1>
+    <h2>Варіант 4: Знайти максимальний елемент та поміняти його місцями з шостим елементом масиву</h2>
+    
+    <div id="output"></div>
+
+    <script>
+        // Генерація масиву з 15 випадкових чисел
+        let arr = [];
+        for (let i = 0; i < 15; i++) {
+            arr.push(Math.floor(Math.random() * 100) - 25); // числа від -25 до 74
+        }
+        
+        // Початковий масив
+        const originalArr = [...arr];
+        
+        // Знаходження максимального елемента
+        let maxIndex = 0;
+        for (let i = 1; i < arr.length; i++) {
+            if (arr[i] > arr[maxIndex]) {
+                maxIndex = i;
+            }
+        }
+        
+        // Заміна місцями максимального елемента з шостим елементом (індекс 5)
+        const sixthElement = arr[5];
+        arr[5] = arr[maxIndex];
+        arr[maxIndex] = sixthElement;
+        
+        // Виведення результатів
+        const output = document.getElementById('output');
+        output.innerHTML = `
+            <p>Початковий масив: ${originalArr.join(', ')}</p>
+            <p>Максимальний елемент: ${originalArr[maxIndex]} (індекс ${maxIndex})</p>
+            <p>Шостий елемент: ${originalArr[5]} (індекс 5)</p>
+            <p>Результат після обміну: ${arr.join(', ')}</p>
+        `;
+    </script>
+</body>
+</html>

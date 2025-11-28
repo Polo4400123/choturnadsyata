@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 4 - Бранець Юрій ПП-26</title>
+</head>
+<body>
+    <h1>Завдання 4 - Бранець Юрій ПП-26</h1>
+    
+    <div id="output"></div>
+
+    <script>
+        // Початкові масиви
+        let fruits = ['apple', 'pineapple', 'mango', 'melon', 'grape'];
+        let citrus = ['orange', 'lemon', 'lime'];
+        
+        // Виконання операцій
+        const fruitsOriginal = [...fruits];
+        const citrusOriginal = [...citrus];
+        
+        // Об'єднання масивів
+        const combinedFruits = [...fruits, ...citrus];
+        
+        // Вставка після mango
+        const mangoIndex = fruits.indexOf('mango');
+        if (mangoIndex !== -1) {
+            fruits.splice(mangoIndex + 1, 0, 'pear', 'cherry', 'plum', 'raspberry', 'strawberry');
+        }
+        
+        // Видалення останніх 3 елементів
+        const fruitsWithoutLast3 = [...fruits].slice(0, -3);
+        
+        // Сортування в алфавітному порядку
+        const sortedAlphabetically = [...fruits].sort();
+        
+        // Сортування у зворотному алфавітному порядку
+        const sortedReverseAlphabetically = [...fruits].sort().reverse();
+        
+        // Сортування за довжиною слів
+        const sortedByLength = [...fruits].sort((a, b) => a.length - b.length);
+        
+        // Виведення результатів
+        const output = document.getElementById('output');
+        output.innerHTML = `
+            <p><strong>1. Масив fruits:</strong> ${fruitsOriginal.join(', ')}</p>
+            <p><strong>2. Масив citrus:</strong> ${citrusOriginal.join(', ')}</p>
+            <p><strong>3. Об'єднаний масив fruits:</strong> ${combinedFruits.join(', ')}</p>
+            <p><strong>4. Масив fruits, в якому після mango вставлено pear, cherry, plum, raspberry, strawberry:</strong> ${fruits.join(', ')}</p>
+            <p><strong>5. Масив fruits, в якому видалено останні 3 елементи:</strong> ${fruitsWithoutLast3.join(', ')}</p>
+            <p><strong>6. Відсортований в алфавітному порядку масив fruits:</strong> ${sortedAlphabetically.join(', ')}</p>
+            <p><strong>7. Масив fruits у зворотному алфавітному порядку:</strong> ${sortedReverseAlphabetically.join(', ')}</p>
+            <p><strong>8. Масив fruits, відсортований за довжиною слів:</strong> ${sortedByLength.join(', ')}</p>
+        `;
+    </script>
+</body>
+</html>
